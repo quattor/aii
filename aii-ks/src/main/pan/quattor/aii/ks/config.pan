@@ -351,6 +351,11 @@ variable  AII_OSINSTALL_BOOTPROTO ?= 'static';
 variable AII_OSINSTALL_OPTION_AUTH ?= list ("enableshadow", "passalgo=sha512");
 "auth" ?= AII_OSINSTALL_OPTION_AUTH;
 #
+# authselect profile for EL8+ (the auth command is deprecated)
+#
+variable AII_OSINSTALL_OPTION_AUTHSELECT_PROFILE ?= 'minimal';
+"authselect_profile" ?= AII_OSINSTALL_OPTION_AUTHSELECT_PROFILE;
+#
 # Firewall
 # default is to disable the firewall
 #

@@ -514,7 +514,12 @@ EOF
     }
 
     print "key $tree->{installnumber}\n" if exists $tree->{installnumber};
-    print "auth ", join(" ", map("--$_",  @{$tree->{auth}})), "\n";
+    if ($version >= ANACONDA_VERSION_EL_8_0) {
+        my $profile = $tree->{authselect_profile} || "minimal";
+        print "authselect select $profile --force\n";
+    } else {
+        print "auth ", join(" ", map("--$_",  @{$tree->{auth}})), "\n";
+    }
     print "lang $tree->{lang}\n";
     print "langsupport ", join (" ", @{$tree->{langsupport}}), "\n"
         if $tree->{langsupport} and @{$tree->{langsupport}}[0] ne "none";
