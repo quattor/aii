@@ -78,6 +78,10 @@ type structure_ks_ks_info = {
     "ackurl" ? type_absoluteURI with {deprecated(0, "ackurl is deprecated, use acklist instead"); true; }
     "acklist" ? type_absoluteURI[]
     "auth" : string[] = list ("enableshadow", "passalgo=sha512")
+    @{authselect profile used from EL8 onwards (the auth command is deprecated);
+      nis is only available on EL8}
+    "authselect_profile" : string = "minimal"
+        with match(SELF, "^(minimal|sssd|winbind|nis)$")
     "bootloader_location" : string = "mbr"
     "bootloader_append" ? string
     "bootloader_password" ? string
